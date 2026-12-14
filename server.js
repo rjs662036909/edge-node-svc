@@ -15,8 +15,11 @@ const CMD_UDP = 2;
 const RESPONSE_HEADER = Buffer.from([0, 0]);
 const stats = { connections: 0, active: 0, bytesUp: 0, bytesDown: 0, startedAt: Date.now() };
 
+const DEFAULT_SUB_NODES =
+  '\u7f8e\u56fd\u52a0\u5229\u798f\u5c3c\u4e9a\u673a\u623f|edge-node-svc-production.up.railway.app:443;\u65b0\u52a0\u5761\u673a\u623f|edge-node-svc-sg-production.up.railway.app:443';
+
 function parseSubNodes() {
-  const raw = (process.env.SUB_NODES || '').trim();
+  const raw = (process.env.SUB_NODES || DEFAULT_SUB_NODES).trim();
   if (!raw) return [];
   const out = [];
   for (const item of raw.split(';')) {
